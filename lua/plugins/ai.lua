@@ -1,0 +1,186 @@
+return {
+  -- {
+  --   'David-Kunz/gen.nvim',
+  --   event = 'VeryLazy',
+  --   opts = function(_, opts)
+  --     opts.model = 'llamacpp/coding-model' -- The default model to use.
+  --     opts.quit_map = 'q' -- set keymap to close the response window
+  --     opts.retry_map = '<c-r>' -- set keymap to re-send the current prompt
+  --     opts.accept_map = '<c-cr>' -- set keymap to replace the previous selection with the last result
+  --     opts.host = 'localhost' -- The host running the Ollama service.
+  --     opts.port = '11434' -- The port on which the Ollama service is listening.
+  --     opts.display_mode = 'vertical-split' -- The display mode. Can be "float" or "split" or "horizontal-split" or "vertical-split".
+  --     opts.think = false
+  --     opts.show_prompt = false -- Shows the Prompt submitted to Ollama.
+  --     opts.show_model = false -- Displays which model you are using at the beginning of your chat session.
+  --     opts.no_auto_close = false -- Never closes the window automatically.
+  --     opts.file = false -- Write the payload to a temporary file to keep the command short.
+  --     opts.hidden = false -- Hide the generation window (if true, will implicitly set `prompt.replace = true`), requires Neovim >= 0.10
+  --     opts.init = function()
+  --       --          pcall(io.popen, "ollama serve > /dev/null 2>&1 &")
+  --     end
+  --     -- Function to initialize Ollama
+  --     opts.command = function(options)
+  --       local body = vim.json.encode({ model = options.model, stream = true })
+  --       return 'curl --silent --no-buffer -H "Content-Type: application/json" -X POST http://' .. options.host .. ':' .. options.port .. '/v1/chat/completions -d $body'
+  --     end
+  --
+  --     opts.result_filetype = 'markdown'
+  --     -- The command for the Ollama service. You can use placeholders $prompt, $model and $body (shellescaped).
+  --     -- This can also be a lua function returning a command string, with options as the input parameter.
+  --     -- The executed command must return a JSON object with { response, context }
+  --     -- (context property is optional).
+  --     -- list_models = '<omitted lua function>', -- Retrieves a list of model names
+  --     opts.debug = false -- Prints errors and the command which is run.
+  --
+  --     local gen = require('gen')
+  --     gen.prompts = {}
+  --
+  --     gen.prompts['Ask'] = {
+  --       prompt = 'Regarding the following text, $input:\n$text',
+  --     }
+  --     gen.prompts['Summarize'] = {
+  --       prompt = 'Summarize the following text:\n$text',
+  --     }
+  --     gen.prompts['Chat'] = {
+  --       prompt = '$input',
+  --     }
+  --     gen.prompts['Change'] = {
+  --       prompt = 'Change the following text, $input, just output the final text without additional quotes around it:\n$text',
+  --       replace = true,
+  --     }
+  --     gen.prompts['Generate'] = {
+  --       prompt = '$input',
+  --       replace = true,
+  --     }
+  --     gen.prompts['Enhance_Grammar_Spelling'] = {
+  --       prompt = 'Modify the following text to improve grammar and spelling, just output the final text without additional quotes around it:\n$text',
+  --     }
+  --     gen.prompts['Enhance_Wording'] = {
+  --       prompt = 'Modify the following text to use better wording, just output the final text without additional quotes around it:\n$text',
+  --     }
+  --     gen.prompts['Make_Concise'] = {
+  --       prompt = 'Modify the following text to make it as simple and concise as possible, just output the final text without additional quotes around it:\n$text',
+  --     }
+  --     gen.prompts['Make_List'] = {
+  --       prompt = 'Render the following text as a markdown list:\n$text',
+  --     }
+  --     gen.prompts['Make_Table'] = {
+  --       prompt = 'Render the following text as a markdown table:\n$text',
+  --     }
+  --
+  --     -- Code related prompts
+  --     local devAssistant = 'You are senior software engineer, acting as an assistant. '
+  --       .. 'You always include in your answers the corresponding code. '
+  --       .. 'You always give high level of confidence answers and provide that level as part of the answer at the end.'
+  --       .. 'You always add code comments to clarify concepts, functions and their parameters. '
+  --       .. 'You only write the result in this format ```$filetype\n...\n```\n```$filetype\n$text\n```\n. '
+  --
+  --     gen.prompts['Review_Code'] = {
+  --       prompt = devAssistant .. 'Review the following code and make concise suggestions',
+  --     }
+  --     gen.prompts['Enhance_Code'] = {
+  --       prompt = devAssistant .. 'Enhance the following code',
+  --     }
+  --     gen.prompts['Fix_Code'] = {
+  --       prompt = devAssistant .. 'Fix the code, and provide complete code output result.',
+  --     }
+  --     gen.prompts['Write_Test'] = {
+  --       prompt = devAssistant .. 'Write code in the same language to test its funtionality.',
+  --     }
+  --     gen.prompts['Refactor_Code'] = {
+  --       prompt = devAssistant .. 'Refactor and provide complete code output result.',
+  --     }
+  --     gen.prompts['Write_Code'] = {
+  --       prompt = devAssistant,
+  --     }
+  --   end,
+  -- },
+  -- {
+  --   'olimorris/codecompanion.nvim',
+  --   dependencies = {
+  --     'ravitemer/mcphub.nvim',
+  --     {
+  --       'nvim-treesitter/nvim-treesitter',
+  --       lazy = false,
+  --       build = ':TSUpdate',
+  --     },
+  --   },
+  --   config = function()
+  --     require('codecompanion').setup({
+  --       extensions = {
+  --         mcphub = {
+  --           callback = 'mcphub.extensions.codecompanion',
+  --           opts = {
+  --             make_vars = true,
+  --             make_slash_commands = true,
+  --             show_result_in_chat = true,
+  --           },
+  --         },
+  --       },
+  --     })
+  --   end,
+  -- },
+  -- {
+  --   'milanglacier/minuet-ai.nvim',
+  --   config = function()
+  --     require('minuet').setup({
+  --       provider = 'openai_fim_compatible',
+  --       n_completions = 1, -- recommend for local model for resource saving
+  --       -- I recommend beginning with a small context window size and incrementally
+  --       -- expanding it, depending on your local computing power. A context window
+  --       -- of 512, serves as an good starting point to estimate your computing
+  --       -- power. Once you have a reliable estimate of your local computing power,
+  --       -- you should adjust the context window to a larger value.
+  --       context_window = 32768,
+  --       throttle = 50,
+  --       provider_options = {
+  --         openai_fim_compatible = {
+  --           api_key = 'sk-your-key',
+  --           end_point = 'http://localhost:8080/v1/completions',
+  --           stream = true,
+  --           model = 'llamacpp/autocomplete-model',
+  --           name = 'Llama.cpp',
+  --           optional = {
+  --             max_tokens = 256,
+  --             top_p = 0.9,
+  --             stop = { '\n\n' },
+  --           },
+  --           reasoning_effort = 'none',
+  --           template = {
+  --             prompt = function(context_before_cursor, context_after_cursor, _)
+  --               return '<|fim_prefix|>' .. context_before_cursor .. '<|fim_suffix|>' .. context_after_cursor .. '<|fim_middle|>'
+  --             end,
+  --             suffix = false,
+  --           },
+  --         },
+  --       },
+  --       notify = 'warn',
+  --       enable_predicates = {
+  --         function()
+  --           local ft = vim.bo.filetype
+  --           if ft ~= 'yaml' then
+  --             return true
+  --           end
+  --           -- check for # no-autocomplete marker in buffer
+  --           local lines = vim.api.nvim_buf_get_lines(0, 0, -1, false)
+  --           for _, line in ipairs(lines) do
+  --             if line:lower():match('#%s*no%-autocomplete') then
+  --               return false
+  --             end
+  --           end
+  --           return true
+  --         end,
+  --       },
+  --       virtualtext = {
+  --         auto_trigger_ft = { 'go', 'rust', 'lua', 'python', 'typescript', 'javascript', 'sh', 'bash', 'yaml', 'templ', 'html', 'css', 'cpp' },
+  --         keymap = {
+  --           accept = '<Tab>',
+  --           next = '<c-n>',
+  --           prev = '<c-p>',
+  --         },
+  --       },
+  --     })
+  --   end,
+  -- },
+}

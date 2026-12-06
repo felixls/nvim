@@ -1,0 +1,20 @@
+[
+  {
+    "name": "git_add",
+    "description": "Stage files in the git index",
+    "command": "git add",
+    "keywords": "git stage index add"
+  },
+  {
+    "name": "git_commit_create",
+    "description": "Create a git commit with a message",
+    "command": "git commit -m",
+    "keywords": "git commit message create"
+  },
+  {
+    "name": "git_reset",
+    "description": "Unstage files (git reset, hard reset blocked)",
+    "command": "git reset",
+    "keywords": "git unstage reset"
+  }
+]
